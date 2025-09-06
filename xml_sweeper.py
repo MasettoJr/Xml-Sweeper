@@ -1,10 +1,10 @@
-@ -1,88 +0,0 @@
+#@ -1,88 +0,0 @@
 import xml.etree.ElementTree as et
 import os
 from datetime import datetime
 
 path = os.path.join(
-    "C:\\Users", "USER", "OneDrive", "Desktop", "Github", "Xml-Scraper", "xmls"
+    "C:\\Users", "USER", "OneDrive", "Desktop", "Github", "Xml-Sweeper", "xmls"
 )
 
 arquivos = os.listdir(path)
@@ -86,3 +86,16 @@ for arquivo in arquivos:
 
             else:
                 produtos[f"produto{contador_produto}"]["Quantidade"] = None
+
+            # Valor Unitário
+            vUnCom_tag = det.find("ns:prod/ns:vUnCom", ns)
+            if vUnCom_tag is not None:
+                valor_unitario = float(vUnCom_tag.text)
+                produtos[f"produto{contador_produto}"]["Valor Unitário"] = valor_unitario
+                print(f"Produto {contador_produto}: Valor Unitário: {valor_unitario:.2f}")
+
+            else:
+                produtos[f"produto{contador_produto}"]["Valor Unitário"] = None
+            print("")
+
+    print("_" * 30)
